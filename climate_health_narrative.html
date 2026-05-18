@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Planet in Flux — Climate, Health & Humanity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f3;
+    --sienna: #b5451b;
+    --gold: #c9963a;
+    --teal: #2a6b6e;
+    --dusty-rose: #c27b6b;
+    --slate: #4a5568;
+    --pale-green: #d4e8d0;
+    --pale-blue: #d0dfe8;
+    --pale-amber: #ede0c4;
+    --rule: #c9963a;
+    --shadow: rgba(26,18,8,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── MASTHEAD ─── */
+  .masthead {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 3px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,150,58,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .issue-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    opacity: 0.9;
+  }
+  .masthead h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.6rem;
+  }
+  .masthead h1 em { font-style: italic; color: var(--gold); }
+  .masthead-subtitle {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.75);
+    margin-top: 1rem;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .masthead-rule {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 300px;
+    margin: 1.5rem auto 0;
+  }
+  .masthead-rule::before, .masthead-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .masthead-rule span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* ─── STICKY NAV ─── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    border-bottom: 2px solid var(--gold);
+    padding: 0.6rem 2rem;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sticky-nav::-webkit-scrollbar { display: none; }
+  .sticky-nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.65);
+    text-decoration: none;
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+  }
+  .sticky-nav a:hover { color: var(--ink); background: var(--gold); }
+
+  /* ─── LAYOUT ─── */
+  .page-wrap { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 4rem 0 2rem; }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sienna);
+    margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--sienna); }
+  .ornamental-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+  .ornamental-rule::before {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    opacity: 0.35;
+  }
+  .ornamental-rule span { font-size: 1.1rem; color: var(--gold); opacity: 0.7; }
+  .ornamental-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    opacity: 0.35;
+  }
+
+  /* ─── INTRO ─── */
+  #intro {
+    background: var(--warm-white);
+    border-bottom: 1px solid rgba(201,150,58,0.25);
+    padding-bottom: 4rem;
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+  @media (max-width: 720px) { .intro-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+  .intro-lede { font-size: 1.25rem; font-weight: 400; line-height: 1.65; color: var(--ink); }
+  .intro-lede strong { font-weight: 600; }
+  .intro-sidebar {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2rem;
+    border-left: 4px solid var(--gold);
+  }
+  .sidebar-heading {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1rem; }
+  .stat-item { border-top: 1px solid rgba(201,150,58,0.35); padding-top: 0.7rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.7);
+    margin-top: 0.25rem;
+    line-height: 1.4;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  /* ─── PATHWAY DIAGRAM ─── */
+  .pathway-diagram {
+    margin: 2rem 0 3rem;
+    background: var(--warm-white);
+    border: 1px solid rgba(201,150,58,0.3);
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .pathway-diagram-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2rem;
+  }
+  .pathways-row { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .pathway-pill {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.5rem 1.1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-left: 3px solid var(--gold);
+  }
+  .pathway-pill.heat { border-color: #e07b39; }
+  .pathway-pill.extreme { border-color: #5b8dd9; }
+  .pathway-pill.vector { border-color: #6a9f5e; }
+  .pathway-pill.water { border-color: #4db3c8; }
+  .pathway-pill.food { border-color: #c9963a; }
+  .pathway-pill.mental { border-color: #9b6b9e; }
+
+  /* ─── PLACES ─── */
+  .places-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 2rem 0 3rem;
+    border: 1px solid rgba(201,150,58,0.3);
+    overflow: hidden;
+  }
+  @media (max-width: 720px) { .places-banner { grid-template-columns: 1fr; } }
+  .place-card { padding: 2.5rem; position: relative; }
+  .place-card.high-resource {
+    background: linear-gradient(135deg, #0f2235 0%, #1a3a5c 100%);
+    color: var(--cream);
+  }
+  .place-card.low-resource {
+    background: linear-gradient(135deg, #2a1a0a 0%, #4a2e0e 100%);
+    color: var(--cream);
+  }
+  .place-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .place-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  .place-context { font-size: 0.85rem; opacity: 0.75; line-height: 1.5; margin-top: 0.5rem; }
+  .place-icon { font-size: 3.5rem; position: absolute; top: 1.5rem; right: 1.5rem; opacity: 0.25; }
+  .place-stats { margin-top: 1.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .place-stat-item { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 0.5rem; }
+  .place-stat-num { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+  .place-stat-label { font-size: 0.72rem; opacity: 0.65; font-family: 'DM Mono', monospace; letter-spacing: 0.06em; }
+
+  /* ─── PATHWAYS ─── */
+  #pathways { background: var(--cream); }
+  .pathway-block { margin-bottom: 5rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(26,18,8,0.1); }
+  .pathway-block:last-child { border-bottom: none; }
+  .pathway-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.5rem; }
+  .pathway-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.4;
+    flex-shrink: 0;
+  }
+  .pathway-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3.5vw, 2.6rem); font-weight: 700; line-height: 1.1; }
+  .pathway-icon-large { font-size: 1.8rem; margin-right: 0.5rem; }
+  .pathway-summary { font-size: 1rem; line-height: 1.7; color: var(--slate); max-width: 700px; margin: 1rem 0 2rem; font-style: italic; }
+  .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+  @media (max-width: 720px) { .comparison-grid { grid-template-columns: 1fr; } }
+  .comparison-card { padding: 2rem; border-top: 4px solid; background: var(--warm-white); position: relative; }
+  .comparison-card.high { border-color: #4a7bbf; }
+  .comparison-card.low { border-color: #c27b6b; }
+  .comparison-tag { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .comparison-tag.high { color: #4a7bbf; }
+  .comparison-tag.low { color: #c27b6b; }
+  .comparison-place { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .comparison-body { font-size: 0.92rem; line-height: 1.7; color: var(--ink); }
+  .comparison-body p { margin-bottom: 0.8rem; }
+  .impact-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.7rem;
+    margin-top: 0.8rem;
+  }
+  .impact-badge.high { background: #4a7bbf; }
+  .impact-badge.moderate { background: #c9963a; }
+  .impact-badge.severe { background: #b5451b; }
+  .impact-badge.critical { background: #8b1a1a; }
+
+  .callout-box { background: var(--ink); color: var(--cream); padding: 1.5rem 2rem; margin: 2rem 0; border-left: 4px solid var(--gold); }
+  .callout-box .callout-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .callout-box p { font-size: 0.95rem; line-height: 1.6; opacity: 0.9; }
+
+  .similarity-stripe {
+    background: rgba(42,107,110,0.08);
+    border-left: 3px solid var(--teal);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .similarity-stripe strong {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ─── ADAPTATION ─── */
+  #adaptation { background: var(--ink); color: var(--cream); padding: 4rem 0 5rem; }
+  #adaptation .section-label { color: var(--gold); }
+  #adaptation .section-title { color: var(--cream); }
+  #adaptation .ornamental-rule::before, #adaptation .ornamental-rule::after { opacity: 0.2; }
+  .adaptation-intro { font-size: 1.05rem; line-height: 1.75; color: rgba(245,240,232,0.8); max-width: 720px; margin-bottom: 3rem; }
+  .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+  .strategy-card {
+    background: rgba(245,240,232,0.05);
+    border: 1px solid rgba(201,150,58,0.25);
+    padding: 2rem;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .strategy-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
+  .strategy-card:hover { border-color: rgba(201,150,58,0.6); background: rgba(245,240,232,0.08); }
+  .strategy-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .strategy-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--cream); }
+  .strategy-desc { font-size: 0.88rem; line-height: 1.65; color: rgba(245,240,232,0.7); margin-bottom: 1.2rem; }
+  .pathway-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .ptag { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; padding: 0.2rem 0.5rem; border: 1px solid; }
+  .ptag.heat { border-color: #e07b39; color: #e07b39; }
+  .ptag.extreme { border-color: #5b8dd9; color: #5b8dd9; }
+  .ptag.vector { border-color: #6a9f5e; color: #6a9f5e; }
+  .ptag.water { border-color: #4db3c8; color: #4db3c8; }
+  .ptag.food { border-color: #c9963a; color: #c9963a; }
+  .ptag.mental { border-color: #9b6b9e; color: #9b6b9e; }
+  .evidence-note { font-size: 0.78rem; color: rgba(245,240,232,0.5); border-top: 1px solid rgba(245,240,232,0.1); padding-top: 0.8rem; margin-top: 0.5rem; line-height: 1.5; font-style: italic; }
+
+  /* ─── ACTOR TABS ─── */
+  .actor-section { margin-top: 4rem; }
+  .actor-section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--cream); margin-bottom: 0.5rem; }
+  .actor-section-sub { color: rgba(245,240,232,0.6); font-size: 0.9rem; margin-bottom: 2.5rem; }
+  .actor-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(201,150,58,0.3); margin-bottom: 2.5rem; overflow-x: auto; scrollbar-width: none; }
+  .actor-tabs::-webkit-scrollbar { display: none; }
+  .actor-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font: inherit;
+  }
+  .actor-tab:hover { color: rgba(245,240,232,0.85); }
+  .actor-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .actor-panel { display: none; }
+  .actor-panel.active { display: block; }
+  .action-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .action-item { background: rgba(245,240,232,0.04); border: 1px solid rgba(245,240,232,0.1); padding: 1.5rem; }
+  .action-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--cream); margin-bottom: 0.5rem; }
+  .action-desc { font-size: 0.82rem; line-height: 1.6; color: rgba(245,240,232,0.65); margin-bottom: 0.8rem; }
+  .action-evidence { font-size: 0.75rem; color: var(--gold); font-style: italic; opacity: 0.8; }
+
+  /* ─── CONCLUSION ─── */
+  #conclusion { background: var(--warm-white); padding: 4rem 0 5rem; }
+  .conclusion-pull {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink);
+    border-left: 4px solid var(--gold);
+    padding-left: 2rem;
+    margin: 2rem 0 2.5rem;
+    max-width: 700px;
+  }
+  .conclusion-body { font-size: 1rem; line-height: 1.8; max-width: 720px; }
+  .conclusion-body p { margin-bottom: 1.2rem; }
+
+  /* ─── REFERENCES ─── */
+  #references { background: var(--ink); color: var(--cream); padding: 3rem 0 4rem; }
+  #references .section-label { color: var(--gold); }
+  #references .section-title { color: var(--cream); font-size: 1.8rem; }
+  .ref-list { list-style: none; counter-reset: ref-counter; margin-top: 1.5rem; }
+  .ref-item {
+    counter-increment: ref-counter;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: rgba(245,240,232,0.72);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(245,240,232,0.07);
+  }
+  .ref-item::before { content: counter(ref-counter) "."; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); flex-shrink: 0; padding-top: 0.1rem; min-width: 1.5rem; }
+
+  /* ─── FOOTER ─── */
+  .site-footer { background: #0d0900; color: rgba(245,240,232,0.4); text-align: center; padding: 2rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── HEAT VIS ─── */
+  .climate-vis { background: linear-gradient(135deg, #0d1b2a 0%, #1a2f4a 50%, #162840 100%); padding: 3rem 2rem; margin: 2.5rem 0; text-align: center; position: relative; overflow: hidden; }
+  .climate-vis::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9963a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .vis-title { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; position: relative; }
+  .temp-bars { display: flex; align-items: flex-end; justify-content: center; gap: 0.5rem; height: 120px; position: relative; }
+  .temp-bar { width: 18px; background: linear-gradient(to top, #4a90d9, #e07b39, #b5451b); border-radius: 2px 2px 0 0; opacity: 0.85; animation: growBar 1.5s ease-out forwards; transform-origin: bottom; }
+  @keyframes growBar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .vis-caption { font-size: 0.78rem; color: rgba(245,240,232,0.55); margin-top: 1rem; font-style: italic; position: relative; }
+
+  /* ─── MISC ─── */
+  @media (max-width: 600px) { .page-wrap { padding: 0 1rem; } .pathway-number { font-size: 2.5rem; } .stat-grid { grid-template-columns: 1fr; } .places-banner { grid-template-columns: 1fr; } }
+  .scroll-indicator { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); z-index: 999; transition: width 0.1s linear; }
+  .c-heat { color: #e07b39; }
+  .c-extreme { color: #5b8dd9; }
+  .c-vector { color: #6a9f5e; }
+  .c-water { color: #4db3c8; }
+  .c-food { color: #c9963a; }
+  .c-mental { color: #9b6b9e; }
+</style>
+</head>
+<body>
+
+<div class="scroll-indicator" id="scrollProgress"></div>
+
+<!-- ══════════════════════════════════════════ MASTHEAD -->
+<header class="masthead">
+  <div class="issue-line">STanco Antoine&nbsp;</div>
+  <h1>A Planet<br>in <em>Flux</em></h1>
+  <div class="masthead-subtitle">How a changing climate reshapes human health across the resource divide&nbsp; &nbsp;and what we can do about it</div>
+  <div class="masthead-rule"><span>✦</span></div>
+</header>
+
+<!-- ══════════════════════════════════════════ NAV -->
+<nav class="sticky-nav">
+  <a href="#intro">Introduction</a>
+  <a href="#places">Our Two Worlds</a>
+  <a href="#pathways">Six Pathways</a>
+  <a href="#adaptation">Adaptation Strategies</a>
+  <a href="#conclusion">Conclusion</a>
+  <a href="#references">References</a>
+</nav>
+
+<!-- ══════════════════════════════════════════ INTRO -->
+<section id="intro">
+  <div class="page-wrap">
+    <div class="section-label">&nbsp;</div>
+    <h2 class="section-title">Climate Change Is a&nbsp; <em>Crisis</em></h2>
+    <div class="ornamental-rule"><span>✦</span></div>
+
+    <div class="intro-grid fade-in">
+      <div>
+        <p class="intro-lede">
+          The Earth is warming at a pace unprecedented in human history. By 2100, global average temperatures could rise <strong>1.5–4°C</strong> above pre-industrial levels . A seemingly small number that masks catastrophic consequences for human life. Every fraction of a degree translates into more intense storms, longer droughts, broader ranges for disease-carrying insects, and deeper strains on mental health.
+        </p>
+        <br>
+        <p class="intro-lede">
+          Let us examines climate change not as an environmental abstraction, but as an immediate, embodied threat to human health. It traces <strong>six distinct pathways</strong> through which a destabilizing climate reaches into human bodies  and reveals a profound inequality at its core: the world's wealthiest communities and most resource-poor communities experience these threats in vastly different ways.
+        </p>
+        <br>
+        <p class="intro-lede">&nbsp;
+         </p>
+      </div>
+      <div>
+        <div class="intro-sidebar">
+          <div class="sidebar-heading">The Scale of the Crisis</div>
+          <p style="font-size:0.88rem; line-height:1.6; opacity:0.8;">The World Health Organization projects climate change will cause approximately 250,000 additional deaths per year between 2030 and 2050 from malnutrition, malaria, diarrhea, and heat stress alone.</p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <div class="stat-num">3.6B</div>
+              <div class="stat-label">People currently highly vulnerable to climate change impacts</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">$2–4T</div>
+              <div class="stat-label">Estimated annual global health cost by 2050</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">+1.2°C</div>
+              <div class="stat-label">Average warming already experienced since pre-industrial era</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">6</div>
+              <div class="stat-label">Distinct climate-health pathways examined in this narrative</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pathway-diagram fade-in" style="margin-top:3rem;">
+      <div class="pathway-diagram-title">The Six Climate–Health Pathways Framework</div>
+      <div style="font-size:3rem; margin-bottom:0.5rem;">🌍</div>
+      <div style="font-family:'Source Serif 4',serif; font-size:0.92rem; color:var(--slate); max-width:560px; margin:0 auto 1.5rem;">
+        Climate change acts on human health through multiple simultaneous pathways. Each pathway connects environmental disruption to specific health outcomes  and they are deeply interconnected.
+      </div>
+      <div class="pathways-row">
+        <div class="pathway-pill extreme">⛈ Extreme Weather</div>
+        <div class="pathway-pill heat">🌡 Heat</div>
+        <div class="pathway-pill vector">🦟 Insect Vector</div>
+        <div class="pathway-pill water">💧 Water</div>
+        <div class="pathway-pill food">🌾 Food</div>
+        <div class="pathway-pill mental">🧠 Mental Health</div>
+      </div>
+      <div style="margin-top:2rem; font-size:0.8rem; color:var(--slate); font-style:italic;">
+        Each pathway is bidirectional and context-dependent , affecting high- and low-resource communities very differently.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ PLACES -->
+<section id="places" style="background:#f0ebe0; padding:3rem 0 4rem;">
+  <div class="page-wrap">
+    <div class="section-label">Two Worlds, One Crisis</div>
+    <h2 class="section-title">Our <em>Case Studies</em></h2>
+    <div class="ornamental-rule"><span>✦</span></div>
+
+    <p style="font-size:1rem; line-height:1.7; max-width:680px; margin-bottom:2.5rem; color:var(--slate);">
+      To ground these six pathways in lived reality, let us compares two places separated by only 700 miles of ocean yet worlds apart in resources: Miami, a wealthy American metropolis on the front lines of climate change, and rural Haiti, one of the Western Hemisphere's most climate-vulnerable nations.
+    </p>
+
+    <div class="places-banner fade-in">
+      <div class="place-card high-resource">
+        <div class="place-icon">🏙️</div>
+        <div class="place-type">High-Resource Setting</div>
+        <div class="place-name">Miami,<br>Florida, USA</div>
+        <p class="place-context">A subtropical coastal metropolis of 470,000 residents (metro area 6.2 million). Among the most economically vibrant cities in the Americas, Miami is simultaneously one of the most climate-imperiled: sitting just 6 feet above sea level on porous limestone, it faces sea level rise, intensifying hurricanes, extreme heat, flooding, and one of the longest mosquito seasons in the U.S.</p>
+        <div class="place-stats">
+          <div class="place-stat-item">
+            <div class="place-stat-num">$72,000</div>
+            <div class="place-stat-label">Median household income (metro)</div>
+          </div>
+          <div class="place-stat-item">
+            <div class="place-stat-num">6 ft</div>
+            <div class="place-stat-label">Average elevation above sea level</div>
+          </div>
+          <div class="place-stat-item">
+            <div class="place-stat-num">100°F+</div>
+            <div class="place-stat-label">Heat index reached routinely in summer</div>
+          </div>
+        </div>
+      </div>
+      <div class="place-card low-resource">
+        <div class="place-icon">🌿</div>
+        <div class="place-type">Low-Resource Setting</div>
+        <div class="place-name">Rural Haiti<br>(Artibonite &amp; South)</div>
+        <p class="place-context">Haiti is the poorest country in the Western Hemisphere, and its rural interior&nbsp; is home to the majority of its 11 million people .It is among the most climate-exposed landscapes on Earth. Subsistence farmers, fisherfolk, and rural communities in the Artibonite Valley and southern peninsula face intensifying hurricanes, drought, cholera, malaria, and food insecurity with almost no institutional support or protective infrastructure.</p>
+        <div class="place-stats">
+          <div class="place-stat-item">
+            <div class="place-stat-num">$1,800</div>
+            <div class="place-stat-label">GDP per capita (national)</div>
+          </div>
+          <div class="place-stat-item">
+            <div class="place-stat-num">58%</div>
+            <div class="place-stat-label">Population below $3.65/day</div>
+          </div>
+          <div class="place-stat-item">
+            <div class="place-stat-num">~40%</div>
+            <div class="place-stat-label">Rural population with safe water access</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-box fade-in" style="margin-top:2rem;">
+      <div class="callout-label">Why Miami and Haiti?</div>
+      <p>Miami and rural Haiti share the same Caribbean basin, the same hurricane tracks, and much of the same climate exposure&nbsp; and yet their capacity to respond couldn't be more different. Miami exemplifies the paradox of a wealthy, high-infrastructure city that is still deeply physically vulnerable. Haiti represents hundreds of millions of people worldwide who face climate disasters with the least protection and the fewest resources to rebuild. Their proximity makes the resource divide particularly stark and instructive.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ PATHWAYS -->
+<section id="pathways">
+  <div class="page-wrap">
+    <div class="section-label">The Core Analysis</div>
+    <img src="data=IGf4jjszUu9LS2N4ZtOGHbOpu_STwBrwLi-ApXerFqwDfJ2oU3VRxoks39c6uYMBt8hPre1UzDstblltqu9ah2UspJeT3FNHyldGpL-HIN7PXusrOKTHlRK3CnMRx6zkZA1hGNQSm_iTx6pc7BoCupfyQYMDIQXTYKg3BvA2m4-MMX2pmrmG5m7BN.png" width="1024" height="676" alt=""/><img src="data=hZbUW4hAQOgiju6CeizJ_ESDAg2REopWPhHNvJidEx44X_nCc2Wz1NZqm_ddDE-lCzc5eM0SUOaulfMuQcwKB5pS5oQ9yl-dMGd4MvEwkQ7TyBu5y22H-jEDtBXBnTZV_77duYIPhhyr_h_yFE0ygWkEmG3lGVhJQoJwDaLat-_xrknK_pdo4iQvW.png" width="1024" height="676" alt=""/>
+    <h2 class="section-title">Six <em>Climate–Health</em> Pathways</h2>
+    <div class="ornamental-rule"><span>✦</span></div>
+
+    <!-- ── PATHWAY 1: EXTREME WEATHER ── -->
+    <div class="pathway-block fade-in">
+      <div class="pathway-header">
+        <div class="pathway-number">01</div>
+        <h3 class="pathway-title"><span class="pathway-icon-large c-extreme">⛈</span>Extreme Weather Events</h3>
+      </div>
+      <p class="pathway-summary">Hurricanes, floods, storm surges, and tornadoes are becoming more frequent and intense as the climate warms. These events cause immediate trauma and mortality, but also trigger cascading health consequences that persist long after the storm passes ,from infectious disease to chronic respiratory illness.</p>
+      <img src="8fbLACPYoHLmrrGcBT8yJZTwRAldoxqW3Cr7c8ZAqKDtXe8lY1OnBLVUnb-YgS9BC0n4XcHjgjplm-VoLwElFOZz2o5cvhsAIo-ITqUUwOhuEYuFj7hhvpgh7f_JRAxgdzYkDA0rWmtCnZdrS242lNgOzhNFBJPShQyPUlXSEfdq4qmTX1qYGsjGaxp4_g.jpg" width="1024" height="768" alt=""/><img src="tznUi0KcxXY_uruahikxJfiLzMUInbjZLBMGt81LiITYICPapM34fp_mBVx-y41Uh5U-J_NNU54lQQafSut5-fN1LnZAZ_Bgvg9020MFm6u7wKbhDsy5bPEZcPXErF55sKbM-zFtf76wcJ7rgep8poUajcSEF3zjXFR-Vv6vSqPeou_De31UX4ir75eQ33.jpg" width="1024" height="536" alt=""/>
+
+      <div class="comparison-grid">
+        <div class="comparison-card high">
+          <div class="comparison-tag high">High-Resource Setting</div>
+          <div class="comparison-place">Miami, Florida</div>
+          <div class="comparison-body">
+            <p>Miami is ground zero for Atlantic hurricane risk and "sunny day flooding"&nbsp; and tidal flooding that now inundates streets during normal high tides, entirely independent of rainfall, driven by sea level rise. The city's limestone bedrock is so porous that seawalls cannot stop saltwater intrusion; floodwaters rise from below as much as from storms above.</p>
+            <p>When major hurricanes strike,&nbsp; as with Irma (2017), which caused $50 billion in Florida damages while storm surges carry contaminated seawater, sewage, and industrial runoff into neighborhoods. Mold from flooded homes triggers persistent asthma and respiratory disease, particularly in Miami's lower-income Liberty City and Overtown neighborhoods, which have less green space and older housing stock. After Irma, the heat index inside sweltering, powerless apartments killed elderly residents more silently than the storm itself.</p>
+            <p>Miami has invested billions in climate resilience infrastructure such as pump systems, road elevation, seawall upgrades,&nbsp; but coverage is uneven. Wealthier Brickell and Miami Beach receive priority, while Hialeah and Little Haiti, home to many low-income and immigrant families, remain highly exposed.</p>
+          </div>
+          <div><span class="impact-badge moderate">⚠ Moderate–Severe</span></div>
+        </div>
+        <div class="comparison-card low">
+          <div class="comparison-tag low">Low-Resource Setting</div>
+          <div class="comparison-place">Rural Haiti</div>
+          <div class="comparison-body">
+            <p>Haiti sits in one of the most hurricane-active corridors in the Atlantic basin. When Hurricane Matthew struck in 2016, it devastated Haiti's southern peninsula.&nbsp; Killing over 1,000 people, destroying 90% of crops in some areas, and leaving 1.4 million in need of humanitarian assistance. The 2021 earthquake compounded vulnerabilities already exposed by climate disasters, and Tropical Storm Grace struck just days after the earthquake, burying rescue operations under mudslides.</p>
+            <p>Rural Haitian homes are overwhelmingly constructed of wood, adobe, or unreinforced concrete.&nbsp; None designed to withstand Category 4 winds. Deforestation, which has stripped 98% of Haiti's original forest cover, eliminates the natural buffers that once absorbed storm surge and slowed floods. On denuded hillsides, rainfall that would once have been intercepted by trees now becomes catastrophic flash floods and landslides within minutes.</p>
+            <p>Post-storm cholera outbreaks are a near-certainty. After the 2010 earthquake and subsequent flooding, a cholera epidemic introduced via contaminated water , was the first in Haiti in a century which killed over 10,000 people and infected nearly 1 million. With no early warning system, no emergency shelter network, and no government insurance scheme, rural families face each storm season exposed and alone.</p>
+          </div>
+          <div><span class="impact-badge critical">🔴 Critical</span></div>
+        </div>
+      </div>
+
+      <div class="similarity-stripe">
+        <strong>Cross-Cutting Observation</strong>
+        Both Miami and rural Haiti sit in the same hurricane belt and face the same physical hazards and storm surge, flooding, post-storm disease. The difference is entirely in response capacity: Miami activates FEMA, hospital networks, emergency shelters, and multi-billion-dollar rebuilding funds. Rural Haitian communities rely on what they can carry out of harm's way. Infrastructure investment and disaster preparedness are the decisive variables.
+      </div>
+    </div>
+
+    <!-- ── PATHWAY 2: HEAT ── -->
+    <div class="pathway-block fade-in">
+      <div class="pathway-header">
+        <div class="pathway-number">02</div>
+        <h3 class="pathway-title"><span class="pathway-icon-large c-heat">🌡</span>Extreme Heat</h3>
+      </div>
+      <p class="pathway-summary">Heat is the deadliest weather hazard on Earth, killing more people annually than hurricanes and floods combined. As global temperatures rise, heat waves become longer, more intense, and more frequent&nbsp; can stressing the human body in ways that range from dehydration to fatal cardiovascular and renal failure.</p>
+      <img src="8cd43afa4d65428d95d2d90c49f3b481.jpeg" width="1024" height="683" alt=""/><img src="SKdwP88MB3KPKBKQB9PsbCkD7WVQSvbGZHVhTSvvArwlQo1AEVBpyo2Y88S-xbbtTMwUob0jJm912XfkGA779F0e0yx15dec7Fdb4Z-fxBfwPOGPlLMQlWUNDd11_9uqIAK8MbOehJOcui2kHA6EiylOh0pUBOS3FjeYQ81wxjkOf2xTpyNrg-PDEk_o2D.jpg" width="1024" height="682" alt=""/>
+
+      <div class="comparison-grid">
+        <div class="comparison-card high">
+          <div class="comparison-tag high">High-Resource Setting</div>
+          <div class="comparison-place">Miami, Florida</div>
+          <div class="comparison-body">
+            <p>Miami already has some of the most extreme heat conditions of any major U.S. city. In 2023, Miami-Dade County recorded 29 consecutive days above 90°F, with heat indices regularly topping 105–110°F. The urban heat island effect is where concrete, asphalt, and reduced tree canopy absorb and radiate heat that makes some Miami neighborhoods up to 8°F hotter than surrounding areas. Miami-Dade became the first U.S. county to appoint a dedicated "Chief Heat Officer" in 2021, reflecting the severity of the threat.</p>
+            <p>Outdoor construction and landscaping workers are predominantly immigrants from Latin America and the Caribbean . They face the highest occupational heat exposure, often without access to mandated shade or rest breaks. Florida lacks a statewide heat safety standard for outdoor workers. Elderly residents in non-air-conditioned apartments are particularly at risk; power outages after hurricanes transform these spaces into lethal heat traps.</p>
+            <p>Miami's low-income neighborhoods have significantly less tree canopy than wealthy ones,&nbsp; a documented "heat equity gap." Residents of Little Haiti face heat indices 5–7°F higher than those in Coconut Grove, despite being only miles apart. Air conditioning is near-universal but carries high electricity costs that strain low-income households.</p>
+          </div>
+          <div><span class="impact-badge moderate">⚠ Moderate–High</span></div>
+        </div>
+        <div class="comparison-card low">
+          <div class="comparison-tag low">Low-Resource Setting</div>
+          <div class="comparison-place">Rural Haiti</div>
+          <div class="comparison-body">
+            <p>Haiti's rural interior already experiences extreme heat,&nbsp; but unlike Miami, there is no technological buffer. Smallholder farmers and market vendors must work outdoors during peak hours because their livelihoods depend on it. Deforestation has eliminated nearly all shade across vast swaths of the Artibonite Valley; working in open, sun-baked fields on rocky, reflective soil creates conditions approaching the physiological limits of human heat tolerance.</p>
+            <p>Children under 5 and pregnant women face severe heat-related health risks, including premature birth and heat exhaustion. Chronic dehydration is endemic, compounding kidney disease risk. There are no air-conditioned spaces, no cooling centers, and no public health alert systems. The only buffer is traditional knowledge and working at dawn and dusk,  but climate change is compressing even those cooler windows as nighttime temperatures rise.</p>
+            <p>Corrugated zinc roofing, which replaced thatched roofs across much of rural Haiti due to hurricane damage, becomes a heat amplifier while turning homes into ovens during peak afternoon hours. Research on heat stress in Caribbean agricultural communities consistently finds Haiti among the highest-risk populations in the region.</p>
+          </div>
+          <div><span class="impact-badge critical">🔴 Critical</span></div>
+        </div>
+      </div>
+
+      <div class="climate-vis fade-in">
+        <div class="vis-title">Projected Increase in Dangerous Heat Days (Days Above 35°C) · 2050 vs 1990 Baseline</div>
+        <div class="temp-bars" id="heatBars"></div>
+        <div class="vis-caption">Illustrative projection: days per year exceeding 35°C. Both Miami and rural Haiti face steep increases; Haiti's rural communities have no technological buffers. Sources: IPCC AR6, 2021; NOAA Climate Projections.</div>
+      </div>
+
+      <div class="similarity-stripe">
+        <strong>Cross-Cutting Observation</strong>
+        Both Miami and rural Haiti see disproportionate heat impact on outdoor workers, the elderly, and low-income residents. The decisive difference is access to cooling infrastructure: Miami residents can seek air conditioning or city-run cooling centers, while Haitian farmers cannot. Heat equity planning and including equitable tree planting and heat worker protections  is urgently needed in both contexts.
+      </div>
+    </div>
+
+    <!-- ── PATHWAY 3: VECTOR ── -->
+    <div class="pathway-block fade-in">
+      <div class="pathway-header">
+        <div class="pathway-number">03</div>
+        <h3 class="pathway-title"><span class="pathway-icon-large c-vector">🦟</span>Insect Vector-Borne Disease</h3>
+      </div>
+      <p class="pathway-summary">Warmer temperatures, altered rainfall, and longer warm seasons expand the geographic range and transmission window of mosquitoes and other disease vectors. Diseases once confined to the tropics are spreading  and in already-tropical places like the Caribbean basin, existing burdens are intensifying.</p>
+      <img src="gA5WVdgEEKsKRJp9zJyLHC0d_iuLOtEbztbEXYXqrsWDW_KPd-tosGpDquz9rVlNcS6XaxVwnKG88phyc0GnIF5lcQ8JA87iBszxtzJpzXAD8549ptArBGA4sHC3gPUKIz5fUBpHyLnVEL5fie-YgFLgJbaMp04a-wyE9CcvcSh0hK3ya4S6j0aHJTOZ2a.jpg" width="1024" height="704" alt=""/><img src="G01BO_iWc-snAXpDS8KxOHXYUYNk-dGGIeRNZRp5-wVmjdUxMLvy3Q56g0Vsepy-RIgR0TuSOVR5aT85Uf9UXNrH9sWAAc-R4MrTpOq-h-fSZ-TrenHWz9m5Qq9QF_lWnpnZWNU69NuAlkqGCGlhpr7ezHyAOPoOK26I7Kw-Lg2WwnWXH28PeN2J7UTrJz.jpg" width="1024" height="682" alt=""/>
+
+      <div class="comparison-grid">
+        <div class="comparison-card high">
+          <div class="comparison-tag high">High-Resource Setting</div>
+          <div class="comparison-place">Miami, Florida</div>
+          <div class="comparison-body">
+            <p>Miami has long been a hotspot for mosquito-borne disease, but climate change is extending and intensifying transmission seasons. The <em>Aedes aegypti</em> mosquito are primary vector for dengue, Zika, and chikungunya which thrives in Miami's warm, humid conditions year-round. In 2022, Miami-Dade saw locally acquired dengue cases, a disease that had not been locally transmitted in Florida for decades before climate warming expanded its range. Zika's 2016 outbreak in the Wynwood neighborhood demonstrated Miami's vulnerability to emerging vector-borne epidemics.</p>
+            <p>Flooding from storms and tidal events creates extensive standing water which is ideal mosquito breeding habitat. Neighborhoods with poor drainage (often the same low-income areas with less tree canopy) carry higher mosquito burdens. Miami-Dade County has a robust Mosquito Control Division with aerial spraying programs and surveillance systems, but these resources do not eliminate risk and are not always received without controversy due to pesticide exposure concerns.</p>
+            <p>Climate projections suggest <em>Aedes aegypti</em> will expand northward up the Florida coast as winters warm, making dengue and Zika a growing statewide  and eventually regional  concern. West Nile Virus, spread by <em>Culex</em> mosquitoes, is already endemic in Florida.</p>
+          </div>
+          <div><span class="impact-badge moderate">⚠ Moderate (rising)</span></div>
+        </div>
+        <div class="comparison-card low">
+          <div class="comparison-tag low">Low-Resource Setting</div>
+          <div class="comparison-place">Rural Haiti</div>
+          <div class="comparison-body">
+            <p>Malaria remains endemic across rural Haiti it is the only country in the Caribbean where it has never been eliminated. <em>Plasmodium falciparum</em>, the deadliest malaria species, is widespread. Climate change is altering transmission dynamics: shifts in rainfall patterns create unpredictable breeding surges while droughts temporarily reduce mosquito populations, making disease forecasting and prevention more difficult.</p>
+            <p>Dengue is hyperendemic in Haiti, with repeated outbreaks affecting all age groups. Children in rural areas face severe dengue without access to supportive hospital care and fluid replacement therapy, which can be lifesaving, requires intravenous access that many rural clinics lack. Chikungunya outbreaks have swept through Haitian communities multiple times since 2014. Each outbreak overwhelms an already-fragile health system.</p>
+            <p>Choler, while waterborne rather than vector-borne also functions similarly as a climate-sensitive disease amplified by flooding and stagnant water. Haiti's 2010–2019 cholera epidemic, the deadliest in modern history outside of sub-Saharan Africa, was directly worsened by flooding events. Insecticide-treated bed nets are available in some areas through NGO programs, but coverage is incomplete and supply is inconsistent. Healthcare facilities in rural areas may be hours away on unpaved roads that become impassable after rain.</p>
+          </div>
+          <div><span class="impact-badge critical">🔴 Critical</span></div>
+        </div>
+      </div>
+
+      <div class="similarity-stripe">
+        <strong>Cross-Cutting Observation</strong>
+        Both Miami and rural Haiti share the same mosquito species and many of the same pathogens while their geographical proximity means climate-driven disease range shifts affect both. Miami's surveillance and response infrastructure provides meaningful protection; Haiti's near-absence of rural health infrastructure does not. Integrated vector management with community-based surveillance is a high-impact strategy in both settings.
+      </div>
+    </div>
+
+    <!-- ── PATHWAY 4: WATER ── -->
+    <div class="pathway-block fade-in">
+      <div class="pathway-header">
+        <div class="pathway-number">04</div>
+        <h3 class="pathway-title"><span class="pathway-icon-large c-water">💧</span>Water Contamination &amp; Scarcity</h3>
+      </div>
+      <p class="pathway-summary">Climate change alters the water cycles and intensifying storms that overwhelm treatment infrastructure, driving sea level rise that contaminates freshwater aquifers with saltwater, and producing droughts that concentrate pollutants. Contaminated or scarce water causes diarrheal disease, kidney failure, and reproductive complications  and it kills children faster than almost any other environmental hazard.</p>
+      <img src="hzeKPnWOWWP4l-sVjsM2Zr_UuZYmSeJ0H5hs0PxxKNBehT52c-eTgt7V7fAXiXmVwTzlozjkI1bA1PHE1CYFxBQd6feZ4tdyz9_3w0tjlMBgP2NkVqfL1mHY6Lo4g0tmFovt50dsa--AWBn4u56EEKwFQ_5jMlT0cSVurnRf4l1-FV62JBBKFC9E3VsYcM.jpg" width="1024" height="745" alt=""/><img src="yL087WS6DfxC-Hq_PcYCVIEdZrBZ2Qwcg87kE5Ye3emhXdl_v5xGPEpcyD1eQ2CHZcV_q6WidRxqiCUjWrAsUgUxbOvFMF_Z5hmzk-2F0xVdAMkY4Z6ZyGSK0hsRajSYVIy6o2U7tJG1yYys825Qgmg7OcOfVGZZG-KDNIV0BOKy47hp1nunMYKX0o7SdO.jpg" width="1024" height="682" alt=""/>
+
+      <div class="comparison-grid">
+        <div class="comparison-card high">
+          <div class="comparison-tag high">High-Resource Setting</div>
+          <div class="comparison-place">Miami, Florida</div>
+          <div class="comparison-body">
+            <p>Miami faces a uniquely existential water challenge: saltwater intrusion. As sea levels rise, the Biscayne Aquifer, the primary source of drinking water for approximately 2.4 million residents in South Florida, is increasingly threatened by seawater moving inland through the region’s porous limestone geology. Miami-Dade Water and Sewer has already been forced to abandon some coastal well fields and relocate freshwater extraction farther inland as the saltwater front continues advancing at an estimated rate of nearly one mile per year. This demonstrates how climate change is not only a future environmental concern, but an immediate public health and infrastructure crisis for coastal communities like Miami.</p>
+            <p>Storm flooding overwhelms Miami’s combined sewer and stormwater systems, triggering sewage overflows into Biscayne Bay and local canals. After heavy rains, bacteria levels in the bay routinely exceed safe swimming thresholds, while nutrient pollution contributes to harmful algal blooms that threaten both public health and marine ecosystems. Residents in neighborhoods with older infrastructure, often lower-income communities, face additional contamination risks from lead exposure and corroded water pipes. These risks become even greater when flooding damages already aging infrastructure systems.</p>
+            <p>The long-term trajectory is severe: hydrological modeling suggests South Florida's freshwater supply faces critical stress within decades if sea level rise continues on current trajectories, creating a slow-moving water security crisis even within a wealthy, high-infrastructure city.</p>
+          </div>
+          <div><span class="impact-badge moderate">⚠ Moderate–Severe</span></div>
+        </div>
+        <div class="comparison-card low">
+          <div class="comparison-tag low">Low-Resource Setting</div>
+          <div class="comparison-place">Rural Haiti</div>
+          <div class="comparison-body">
+            <p>Access to safe water remains one of the most significant public health challenges in rural Haiti. Only about 40% of rural residents have access to basic drinking water services. In many communities, women and girls must walk long distances to collect water from rivers, ponds, and unprotected springs that are frequently contaminated with human and animal waste, agricultural runoff, and harmful pathogens. Following floods and hurricanes, contamination levels often rise dramatically, increasing the risk of waterborne diseases and serious public health emergencies.</p>
+            <p>The climate-water-disease link is brutally direct in Haiti: hurricane flooding contaminates every open water source simultaneously. This is what triggered Haiti's catastrophic 2010 cholera epidemic, which ultimately infected nearly 820,000 people and killed more than 9,900 in all from a single contaminated water source. In rural areas, diarrheal disease remains the leading cause of child mortality under 5. Typhoid, hepatitis A, and leptospirosis are endemic waterborne hazards.</p>
+            <p>Droughts, which are becoming increasingly common in Haiti’s southern and Artibonite regions as climate patterns continue to shift, force many communities to rely on the most contaminated and lowest-quality water sources available. This greatly increases the risk of waterborne illnesses and disease outbreaks. Most rural areas lack access to functioning water treatment facilities, leaving residents with few safe alternatives. Although purified water is often sold commercially in small plastic sachets, the cost is beyond the daily budget of many subsistence households, making consistent access to clean drinking water extremely difficult.</p>
+          </div>
+          <div><span class="impact-badge critical">🔴 Critical</span></div>
+        </div>
+      </div>
+
+      <div class="similarity-stripe">
+        <strong>Cross-Cutting Observation</strong>
+        Both Miami and rural Haiti face climate-driven water threats , but the mechanisms and severities differ dramatically. Miami confronts a long-term engineering and planning challenge that billions of dollars may eventually address. Rural Haiti faces an immediate, daily survival crisis that kills children today with well-established, affordable solutions that remain out of reach due to poverty and political instability.
+      </div>
+    </div>
+
+    <!-- ── PATHWAY 5: FOOD ── -->
+    <div class="pathway-block fade-in">
+      <div class="pathway-header">
+        <div class="pathway-number">05</div>
+        <h3 class="pathway-title"><span class="pathway-icon-large c-food">🌾</span>Food Security &amp; Nutrition</h3>
+      </div>
+      <p class="pathway-summary">A destabilizing climate undermines food production through droughts, floods, pest outbreaks, and shifting growing seasons. These disruptions contribute to increasing food insecurity and malnutrition, particularly among children and vulnerable populations. In addition, rising atmospheric CO₂ levels have been shown to reduce the nutritional quality of staple crops by lowering concentrations of essential nutrients such as protein, iron, and zinc. As climate impacts intensify around the world, they threaten to reverse decades of progress made in reducing global hunger and improving food security.</p>
+      <img src="W9qRYhGjEmF45Vz73aSrzqvysSczQutDyb69ngij71fnOtnmpwbSTeytF4liggNSNl_er7JxbZ5pUYaqIiMn5xxVaIBxr9-SMWnOYtGf-z-QQgjvJTuJinspfIGxgpUpQ_FsqsEV8wR8ksqObkfBxcA9uydpg7RT5dhIz2hEO4jHf1Ii8wya2kHJtw7sFW.jpg" width="1024" height="674" alt=""/><img src="9O2xgh0hUbiH2oIgXh1xc5cGWYf0dKYLP4RLhiD60nM43aEeB8Zmqj-0HMrk13G3pbwAdk3qFfa7ksUYpHJeT0YxfBeqrVN04093wTpmfMc0HkiljYbBdTjwZ4Inhm6KkcRgnEKh7VMGPJBIQO6lXkW-Yy4L6pz1SyuYAlXQGmZgQjSDfwccsL_k0a3gUp.jpg" width="1024" height="682" alt=""/>
+
+      <div class="comparison-grid">
+        <div class="comparison-card high">
+          <div class="comparison-tag high">High-Resource Setting</div>
+          <div class="comparison-place">Miami, Florida</div>
+          <div class="comparison-body">
+            <p>Miami is a major hub within the United States food import and distribution network and also supports significant agricultural production in southern Miami-Dade County, one of the country’s most productive winter vegetable-growing regions. Climate change is increasingly threatening this agricultural system through sea-level rise and saltwater intrusion. As seawater moves inland, farmland in South Miami-Dade is becoming less suitable for cultivation due to soil salinization, which damages crop productivity and soil health. These conditions have already forced some farming operations farther inland as coastal agricultural areas become increasingly difficult to sustain.</p>
+            <p>When major hurricanes disrupt supply chains, as Hurricane Andrew did in 1992 and Hurricane Irma threatened to do in 2017, access to food can quickly become limited for vulnerable populations in Miami. Miami-Dade County continues to experience significant food insecurity, particularly within lower-income communities. Many food deserts, neighborhoods with limited access to affordable and nutritious grocery stores, are concentrated in the same areas most vulnerable to extreme heat, flooding, and aging infrastructure. These overlapping environmental and economic challenges create compounding risks for already vulnerable populations.</p>
+            <p>Longer term, the heat and humidity stress that Florida's agricultural regions are experiencing increasingly affects crop yields, livestock health, and the timing of growing seasons. Rising CO₂ concentrations are measurably reducing protein and micronutrient content in staple crops is a subtle but cumulative nutritional erosion affecting millions of people who don't know it's happening.</p>
+          </div>
+          <div><span class="impact-badge moderate">⚠ Moderate (unequal)</span></div>
+        </div>
+        <div class="comparison-card low">
+          <div class="comparison-tag low">Low-Resource Setting</div>
+          <div class="comparison-place">Rural Haiti</div>
+          <div class="comparison-body">
+            <p>Rural Haiti remains one of the most food-insecure regions in the Western Hemisphere. Approximately 60% of the population depends on subsistence agriculture, relying on small-scale farming of crops such as maize, sorghum, sweet potatoes, and beans, often grown on heavily degraded hillside soils. Because many families depend directly on seasonal harvests for both food and income, a single failed growing season caused by drought, flooding, or hurricanes can quickly lead to severe food shortages and humanitarian crises. As of 2024, more than 5 million Haitians, nearly half of the country’s population, faced acute food insecurity. These conditions continue to worsen due to the combined effects of climate-related disasters, environmental degradation, economic hardship, and ongoing political instability.</p>
+            <p>The 2021 hurricane season's back-to-back shocks destroyed the southern peninsula's agriculture entirely in some communities, wiping out harvests, livestock, and the seed stocks needed for the next planting season. Without savings, crop insurance, or access to markets, a destroyed harvest means no income and no food,&nbsp; simultaneously. Children's acute malnutrition rates in Haiti's rural south spiked dramatically after the 2021 hurricane-earthquake sequence.</p>
+            <p>Deforestation compounds food insecurity in a vicious cycle: without tree cover, topsoil erodes from hillside plots, reducing fertility year by year, while floods carry away the soil that remains. Haitian farmers are losing their land to climate and erosion simultaneously. Soil degradation has reduced crop yields across much of the country by an estimated 30–50% over the past generation.</p>
+          </div>
+          <div><span class="impact-badge critical">🔴 Critical</span></div>
+        </div>
+      </div>
+
+      <div class="similarity-stripe">
+        <strong>Cross-Cutting Observation</strong>
+      Both settings show that climate disrupts food systems at every link in the chain. Miami can buffer short-term shocks by importing food globally; Haiti's subsistence farmers eat what they grow and have no alternative. Reforestation combined with climate-adapted agriculture and social protection systems (food assistance, cash transfers) are effective interventions in both contexts, but the urgency and scale of need in rural Haiti is orders of magnitude greater.</div>
+    </div>
+
+    <!-- ── PATHWAY 6: MENTAL HEALTH ── -->
+    <div class="pathway-block fade-in">
+      <div class="pathway-header">
+        <div class="pathway-number">06</div>
+        <h3 class="pathway-title"><span class="pathway-icon-large c-mental">🧠</span>Mental Health</h3>
+      </div>
+      <p class="pathway-summary">The psychological impacts of climate change are vast, varied, and frequently underestimated. From acute trauma after disasters to chronic anxiety about an uncertain future, climate change damages mental health through both direct exposure and indirect stressors. The burden falls disproportionately on those who have already lost the most.</p>
+      <img src="D7GmIqkdBb8omc279v6VprnCcgQKSxTzOArJVffwemMxdW1KTm_PgYQS5YM4SaB7skp9VBOKF93RmonIs_z9se08HwIMTcU-B5zo2RrAbKQX1Hi6Cj-zegFg01O5cM7bB_PUuvbIb0WNLbxVfox-JLJcv9QlHhPlOk56J6KNmVKv2I37a_UA_7rP-Dtvx0.jpg" width="1024" height="655" alt=""/><img src="yShhy_VS1M2AmP_g1zU0A70g2dtMOqlMskOSvX9wIL4MeJIlQgEow0LifH1sqUGUYtXLNT8yfwTAiGH42vwFV6R9sCEQOURcVFwIhVTcz7Oww44NuUu5kzWZlNh09JlaaLTxYJIG3E9BYp-rcICBtPNYCmKzCe0HXumsCczkoR_sIumCGhr6KZXYZhmtNz.jpg" width="1024" height="685" alt=""/>
+
+      <div class="comparison-grid">
+        <div class="comparison-card high">
+          <div class="comparison-tag high">High-Resource Setting</div>
+          <div class="comparison-place">Miami, Florida</div>
+          <div class="comparison-body">
+            <p>Studies conducted after major South Florida hurricanes have consistently documented increased rates of PTSD, depression, anxiety, and emotional distress among affected communities, particularly for individuals who lost homes or experienced long periods of displacement. In Miami, climate change also contributes to another growing psychological concern often described as “pre-traumatic stress.” This refers to the emotional burden of living with the awareness that rising sea levels, stronger storms, and climate change may eventually make parts of the city increasingly difficult or impossible to inhabit within one’s lifetime. Urban planners, climate scientists, and residents in Miami have increasingly recognized this anticipatory anxiety as a unique and growing mental health challenge associated with climate change.</p>
+            <p>Extreme heat also has direct effects on mental and neurological health. Research has linked high temperatures to increased irritability, impaired decision-making, heightened emotional stress, and higher rates of psychiatric hospitalizations and violent crime. In Miami, the mental health system often experiences surges in crisis calls and emotional distress following major hurricanes and severe weather events. Communities such as Little Haiti face compounded psychological pressures, as many residents carry trauma connected to environmental disasters and instability in Haiti while also living in one of the most climate-vulnerable regions in the United States. Limited access to culturally appropriate mental health services can further increase these emotional and psychological challenges.</p>
+            <p>Eco-anxiety, the chronic worry about climate change and the future, is documented in a significant proportion of Miami's younger population. A city that has branded itself on beaches, tourism, and outdoor lifestyle must psychologically grapple with its own potential disappearance beneath rising seas.</p>
+          </div>
+          <div><span class="impact-badge moderate">⚠ Moderate–High</span></div>
+        </div>
+        <div class="comparison-card low">
+          <div class="comparison-tag low">Low-Resource Setting</div>
+          <div class="comparison-place">Rural Haiti</div>
+          <div class="comparison-body">
+            <p>In rural Haiti, climate-related mental health trauma is widespread, cumulative, and often left untreated due to limited access to mental health services and healthcare infrastructure. Many Haitian families and farmers who lost homes, crops, and livelihoods during Hurricane Matthew had already experienced the devastating impacts of the 2010 earthquake and other repeated disasters. The accumulation of these traumatic events has created long-term emotional and psychological stress that many clinicians and humanitarian workers describe as a major public mental health crisis occurring alongside the country’s ongoing physical and economic challenges.</p>
+            <p>The loss of land, livestock, and ancestral homes in rural Haiti carries a form of grief that is not only economic, but also deeply cultural and emotional. For many Haitian communities, land represents family history, identity, survival, and spiritual connection. Within many traditional Haitian belief systems and cultural practices influenced by Vodou traditions, the land holds deep ancestral and communal significance. As a result, losing farmland or homes to hurricanes, droughts, erosion, or environmental degradation can feel like a rupture in both personal identity and community continuity.</p>
+            <p>Haiti faces an extreme shortage of mental health professionals, with fewer than 50 psychiatrists serving a population of more than 11 million people. As a result, formal mental health care is largely inaccessible outside of major urban areas such as Port-au-Prince. In many rural communities, emotional and psychological support instead comes from extended families, religious organizations, local community networks, and traditional healing practices, which often serve as the primary forms of mental health support.</p>
+          </div>
+          <div><span class="impact-badge critical">🔴 Critical</span></div>
+        </div>
+      </div>
+
+      <div class="similarity-stripe">
+        <strong>Cross-Cutting Observation</strong>
+      Mental health is the most invisible of the six pathways, yet it spans all the others: disaster trauma amplifies flood fear; food loss triggers grief; vector disease causes anxiety. Community-based peer support, culturally grounded healing practices, and disaster mental health first aid are powerful low-cost interventions effective in both Miami and rural Haiti and tragically underfunded in both. </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ ADAPTATION -->
+<section id="adaptation">
+  <div class="page-wrap">
+    <div class="section-label">The Path Forward</div>
+    <h2 class="section-title">Cross-Cutting <em>Adaptation</em> Strategies</h2>
+    <div class="ornamental-rule"><span>✦</span></div>
+
+    <p class="adaptation-intro">
+      The most powerful adaptations are those that simultaneously reduce risk across multiple climate-health pathways. Rather than siloed, single-pathway interventions, cross-cutting strategies offer compounding benefits and protecting communities from multiple threats while maximizing limited resources. The following evidence-based strategies apply meaningfully in both Miami and rural Haiti, though their form and scale differ considerably.
+    </p>
+
+    <div class="strategy-grid">
+
+      <div class="strategy-card fade-in">
+        <span class="strategy-emoji">🌳</span>
+        <div class="strategy-name">Urban Green Infrastructure &amp; Reforestation</div>
+        <p class="strategy-desc">In Miami, strategic tree canopy expansion reduces the urban heat island by 1–3°C, absorbs stormwater to reduce flooding, improves air quality, and provides spaces for mental health restoration. In rural Haiti, large-scale reforestation with native fruit and timber trees reduces landslide and flood risk, restores soil fertility for agriculture, provides food and income, and rebuilds the ecological buffers that once protected communities. Research shows 25–30% tree canopy in urban areas reduces neighborhood temperatures measurably and cuts stormwater runoff by 20–30%.</p>
+        <div class="pathway-tags">
+          <span class="ptag heat">Heat</span>
+          <span class="ptag extreme">Extreme Weather</span>
+          <span class="ptag food">Food</span>
+          <span class="ptag mental">Mental Health</span>
+          <span class="ptag water">Water</span>
+        </div>
+        <div class="evidence-note">Evidence: Loughner et al. (2012) on urban canopy cooling; Reij et al. (2009) on reforestation and food security; Bratman et al. (2019) on nature and mental health.</div>
+      </div>
+
+      <div class="strategy-card fade-in">
+        <span class="strategy-emoji">💧</span>
+        <div class="strategy-name">Community Water Security Systems</div>
+        <p class="strategy-desc">Rainwater harvesting cisterns, household water filters, and community-level water treatment units address both drought scarcity and storm contamination. In Miami, decentralized stormwater capture (rain gardens, bioswales) reduces flooding and groundwater contamination. In rural Haiti, ceramic filtration units and protected spring capping have proven effective at reducing diarrheal disease by 30–40% at household level in multiple randomized trials. Reducing water contamination also cuts vector breeding sites, directly linking this strategy to malaria and dengue prevention.</p>
+        <div class="pathway-tags">
+          <span class="ptag water">Water</span>
+          <span class="ptag extreme">Extreme Weather</span>
+          <span class="ptag vector">Vector</span>
+          <span class="ptag food">Food</span>
+        </div>
+        <div class="evidence-note">Evidence: Fewtrell et al. (2005) on household water treatment; EPA green stormwater infrastructure guidelines; WHO (2019) on WASH and disease.</div>
+      </div>
+
+      <div class="strategy-card fade-in">
+        <span class="strategy-emoji">🏡</span>
+        <div class="strategy-name">Climate-Adapted Housing &amp; Cool Roofs</div>
+        <p class="strategy-desc">Reflective "cool roofs" reduce indoor temperatures by 2–4°C without air conditioning while dramatically cutting heat illness risk and energy costs. Combined with hurricane-resistant construction standards, housing adaptation addresses both heat and extreme weather pathways. In Miami, cool roof retrofits in low-income neighborhoods are among the most cost-effective public health interventions available. In rural Haiti, replacing zinc roofing with white-painted or clay-tile alternatives, combined with reinforced roof-to-wall connections, can save both lives from heat and from hurricane winds with modest material cost increases.</p>
+        <div class="pathway-tags">
+          <span class="ptag heat">Heat</span>
+          <span class="ptag extreme">Extreme Weather</span>
+          <span class="ptag mental">Mental Health</span>
+        </div>
+        <div class="evidence-note">Evidence: Savio et al. (2006); Gartland (2012) on cool roofs; Build Change NGO on Caribbean hurricane-resistant construction.</div>
+      </div>
+
+      <div class="strategy-card fade-in">
+        <span class="strategy-emoji">🌱</span>
+        <div class="strategy-name">Climate-Adapted &amp; Diversified Agriculture</div>
+        <p class="strategy-desc">Agroforestry and integrating trees into farmland would improve Haitian subsistence farm resilience by reducing erosion, capturing water, providing shade that lowers soil temperature, fixing nitrogen, and yielding fruit and timber income. Drought-tolerant crop varieties (improved sorghum, cassava) reduce total harvest failure risk. In Miami, urban agriculture programs in food-insecure neighborhoods build food system resilience, reduce heat island effects, improve nutrition access, and strengthen social cohesion. Community seed banks preserve local genetic diversity essential for adapting to erratic conditions.</p>
+        <div class="pathway-tags">
+          <span class="ptag food">Food</span>
+          <span class="ptag water">Water</span>
+          <span class="ptag heat">Heat</span>
+          <span class="ptag mental">Mental Health</span>
+          <span class="ptag vector">Vector</span>
+        </div>
+        <div class="evidence-note">Evidence: Bayala et al. (2014) on agroforestry in Caribbean; ICRISAT climate-resilient variety trials; Lovell (2010) on multifunctional urban agriculture.</div>
+      </div>
+
+      <div class="strategy-card fade-in">
+        <span class="strategy-emoji">🏥</span>
+        <div class="strategy-name">Community Health Worker Networks</div>
+        <p class="strategy-desc">Trained community health workers (CHWs) living within the communities they serve provide early warning of climate-related health threats, conduct disease surveillance, manage oral rehydration for diarrheal illness, identify heat illness, provide mental health first aid, and connect people to formal care. In Haiti, CHW programs through Partners in Health have reduced child mortality measurably in their catchment areas. In Miami, CHW programs targeting heat vulnerability and disaster preparedness in low-income neighborhoods are cost-effective and reach populations that formal healthcare misses. CHWs cost an estimated $3,000–$5,000 per life-year saved , among the highest-impact investments in global health.</p>
+        <div class="pathway-tags">
+          <span class="ptag heat">Heat</span>
+          <span class="ptag vector">Vector</span>
+          <span class="ptag water">Water</span>
+          <span class="ptag mental">Mental Health</span>
+          <span class="ptag extreme">Extreme Weather</span>
+        </div>
+        <div class="evidence-note">Evidence: Perry et al. (2014) on CHW mortality impact; WHO (2020) on CHW cost-effectiveness; Partners in Health Haiti program evaluations.</div>
+      </div>
+
+      <div class="strategy-card fade-in">
+        <span class="strategy-emoji">📡</span>
+        <div class="strategy-name">Integrated Early Warning &amp; Alert Systems</div>
+        <p class="strategy-desc">Early warning systems that combine meteorological forecasting, disease surveillance, and community alert networks enable preemptive action. Heat alert systems with linked cooling center activation reduce heat mortality by 20–30% in cities. Hurricane early warning systems provide life-saving evacuation lead time and particularly critical for Haiti, where even 12 hours of additional warning can shift outcomes dramatically. Dengue and malaria early warning systems using climate models pre-position medications before transmission peaks. Integration is the key innovation: a single system serving multiple pathways simultaneously is more efficient and more effective than siloed approaches.</p>
+        <div class="pathway-tags">
+          <span class="ptag heat">Heat</span>
+          <span class="ptag extreme">Extreme Weather</span>
+          <span class="ptag vector">Vector</span>
+          <span class="ptag water">Water</span>
+        </div>
+        <div class="evidence-note">Evidence: Ebi et al. (2021) on heat early warning; WMO (2022) on multi-hazard early warning; WHO (2014) on malaria early warning systems.</div>
+      </div>
+
+    </div>
+
+    <!-- Actor-level -->
+    <div class="actor-section">
+      <div class="actor-section-title">Who Acts — and How?</div>
+      <div class="actor-section-sub">Effective climate-health adaptation requires action at every level of society. Here are specific, evidence-based actions organized by actors with relevance to both Miami and rural Haiti.</div>
+
+      <div class="actor-tabs">
+        <button class="actor-tab active" onclick="showPanel('individual', this)">👤 Individuals</button>
+        <button class="actor-tab" onclick="showPanel('local', this)">🏛 Local Government</button>
+        <button class="actor-tab" onclick="showPanel('national', this)">🌐 National Government</button>
+      </div>
+
+      <div class="actor-panel active" id="panel-individual">
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-title">Plant native shade trees &amp; create home water capture</div>
+            <div class="action-desc">Native shade trees in Miami yards (Live Oak, Gumbo Limbo, Buttonwood) reduce home cooling costs 10–15%, absorb stormwater, and improve mental wellbeing. Rain barrels reduce runoff during storms. In rural Haiti, planting <em>Moringa oleifera</em> near homes provides shade, extraordinary nutrition, and water purification potential from its seeds.</div>
+            <div class="action-evidence">✓ Evidence: DOE (2016) on tree energy savings; WHO on Moringa water clarification</div>
+          </li>
+          <li class="action-item">
+            <div class="action-title">Eliminate standing water &amp; practice household vector control</div>
+            <div class="action-desc">Removing standing water from containers, gutters, and yard debris eliminates mosquito breeding sites. In Miami, this directly reduces dengue and Zika risk. In Haiti, clearing water storage containers and using mosquito dunks in water storage reduces malaria transmission at the household level while free, effective intervention requiring only behavior change and community education.</div>
+            <div class="action-evidence">✓ Evidence: WHO household vector control guidelines; CDC dengue prevention data</div>
+          </li>
+          <li class="action-item">
+            <div class="action-title">Build community mutual aid &amp; check on vulnerable neighbors</div>
+            <div class="action-desc">Neighborhood networks that check on elderly and isolated residents during heat events or after storms are among the most powerful low-cost protective factors known. Social capital directly predicts disaster recovery speed. In Miami, mutual aid networks during Hurricane Irma significantly reduced mortality. In Haiti, community solidarity networks are often the only disaster response that functions.</div>
+            <div class="action-evidence">✓ Evidence: Klinenberg (2002); FEMA community resilience research</div>
+          </li>
+          <li class="action-item">
+            <div class="action-title">Advocate for equitable climate investment</div>
+            <div class="action-desc">Residents , particularly in Miami&nbsp; can participate in public comment processes on city resilience spending to demand that climate adaptation resources reach low-income and minority communities rather than being concentrated in wealthy, already-protected neighborhoods. Civic engagement on climate equity is itself a protective health action.</div>
+            <div class="action-evidence">✓ Evidence: American Forests Tree Equity Score; Miami-Dade climate equity planning documents</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="actor-panel" id="panel-local">
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-title">Mandate tree canopy equity &amp; green stormwater infrastructure</div>
+            <div class="action-desc">Miami city and county governments should audit tree cover by neighborhood and enforce equitable canopy targets — currently, the wealthiest Miami neighborhoods have 4–5x more tree canopy than the poorest. Requiring green stormwater infrastructure (bioswales, rain gardens, permeable pavement) in new development reduces flooding, heat, and mosquito breeding simultaneously. For Haitian municipalities, community land use plans that protect hillside vegetation from clearing are critical and low-cost.</div>
+            <div class="action-evidence">✓ Evidence: Miami-Dade Urban Forest Management Plan; American Forests (2021)</div>
+          </li>
+          <li class="action-item">
+            <div class="action-title">Establish heat emergency &amp; community resilience hub networks</div>
+            <div class="action-desc">Libraries, schools, and community centers can serve as cooling centers during heat events, emergency supply points during hurricanes, and mental health hubs year-round. Miami-Dade has cooling centers but distribution is unequal. In Haiti, municipal churches and community centers — which exist even in deeply rural areas — can be designated and supplied as multi-hazard resilience hubs with water filtration, first aid supplies, and communication equipment.</div>
+            <div class="action-evidence">✓ Evidence: Madrigano et al. (2015) on cooling center mortality reduction; UNDRR community resilience hub models</div>
+          </li>
+          <li class="action-item">
+            <div class="action-title">Integrate climate health into zoning &amp; building codes</div>
+            <div class="action-desc">Require cool roofs and passive ventilation in new construction; restrict development in flood-prone zones; mandate urban agriculture space in large new developments; zone coastal land for parks rather than housing. For Haitian municipalities, building codes mandating hurricane-resistant roof connections — enforced through community peer inspection systems given the absence of formal inspectors — can dramatically improve structural survival rates at low additional cost.</div>
+            <div class="action-evidence">✓ Evidence: Philadelphia green infrastructure program outcomes; Build Change Caribbean construction standards</div>
+          </li>
+          <li class="action-item">
+            <div class="action-title">Fund community health worker programs with climate health mandates</div>
+            <div class="action-desc">Hire and train CHWs from within vulnerable neighborhoods with explicit climate-health mandates: heat illness monitoring, vector surveillance, nutrition support, mental health first aid, and post-disaster rapid assessment. CHWs are most effective when they are trusted community members — not outside professionals — and have consistent salaries, supplies, and supervision.</div>
+            <div class="action-evidence">✓ Evidence: WHO (2020); Partners in Health Haiti CHW program evaluations</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="actor-panel" id="panel-national">
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-title">Integrate climate change into national health system planning</div>
+            <div class="action-desc">The U.S. should fully fund its National Climate Assessment and CDC's Climate and Health Program, and enforce climate adaptation requirements in Medicaid and Medicare infrastructure. Haiti's Ministry of Public Health, with international support, should develop a formal Climate Change and Health Action Plan identifying climate-sensitive disease priorities, mapping vulnerability, and allocating adaptation resources — funded through the Green Climate Fund and Adaptation Fund.</div>
+            <div class="action-evidence">✓ Evidence: WHO (2021) Climate Change and Health; UNFCCC National Adaptation Plans framework</div>
+          </li>
+          <li class="action-item">
+            <div class="action-title">Establish &amp; fund multi-hazard early warning systems</div>
+            <div class="action-desc">The U.S. NOAA should expand its heat and hurricane early warning network to reach low-income and non-English-speaking communities in Miami. Haiti urgently needs investment in a national multi-hazard early warning system integrating hurricane tracking, flood forecasting, and disease surveillance — all delivered via community radio and mobile SMS in Haitian Creole. The WMO's "Early Warnings for All" initiative provides a concrete framework for this investment.</div>
+            <div class="action-evidence">✓ Evidence: WMO (2022) Early Warnings for All; Bangladesh cyclone warning system outcomes</div>
+          </li>
+          <li class="action-item">
+            <div class="action-title">Fund reforestation at national scale in Haiti</div>
+            <div class="action-desc">The U.S. government, international donors, and the Haitian government should co-invest in a national reforestation program targeting 1 million+ hectares, combining native species with food-bearing trees and community land tenure protection. This single investment would simultaneously reduce flood risk, restore agricultural land, sequester carbon, improve food security, reduce vector habitat, and rebuild community resilience. Programs like Haïti Agro-Forêt have demonstrated viability with sufficient and sustained funding.</div>
+            <div class="action-evidence">✓ Evidence: IUCN Haiti reforestation analysis; USAID agroforestry program evaluations in Haiti</div>
+          </li>
+          <li class="action-item">
+            <div class="action-title">Legislate heat safety standards &amp; climate loss-and-damage finance</div>
+            <div class="action-desc">The U.S. should pass federal occupational heat safety legislation protecting outdoor workers — particularly in Florida — including mandated water, shade, and rest breaks. Internationally, the U.S. should fulfill its commitments to climate loss-and-damage finance, ensuring that countries like Haiti — which contributes less than 0.03% of global carbon emissions yet suffers among the world's worst climate impacts — receive dedicated adaptation funding as a matter of climate justice.</div>
+            <div class="action-evidence">✓ Evidence: Cal/OSHA heat illness standard outcomes; UNFCCC Loss and Damage Fund (COP28, 2023)</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ CONCLUSION -->
+<section id="conclusion">
+  <div class="page-wrap">
+    <div class="section-label">Closing</div>
+    <h2 class="section-title">The Urgency of <em>Now</em></h2>
+    <div class="ornamental-rule"><span>✦</span></div>
+
+    <div class="conclusion-pull">
+      "We are the first generation to feel the effects of climate change, and the last generation that can do something about it."
+      <span style="font-family:'DM Mono',monospace;font-size:0.65rem;display:block;margin-top:0.6rem;color:var(--gold);letter-spacing:0.15em;">— FORMER PRESIDENT BARACK OBAMA, 2014 UN CLIMATE SUMMIT</span>
+    </div>
+
+    <div class="conclusion-body">
+      <p>
+        Across the six climate-health pathways, extreme weather, heat, vector-borne disease, water, food, and mental health, climate change is reshaping the conditions that support human health and wellbeing. The comparison between Miami and rural Haiti is especially powerful because of their close geographic proximity. The same Atlantic hurricanes impact both regions, and the same warming ocean fuels increasingly intense storms and environmental instability. Yet the ability of each community to respond and recover is dramatically different. Miami often absorbs climate disasters with the support of extensive infrastructure, emergency management systems, insurance networks, healthcare access, and technological resources. In contrast, many rural Haitian communities face these same disasters with far fewer institutional protections, relying heavily on personal resilience, local relationships, and community solidarity to survive and rebuild. This contrast highlights how climate change is not only an environmental issue, but also a reflection of global inequality, vulnerability, and unequal access to protection and recovery resources.
+      </p>
+      <p>
+        This geographic proximity makes visible what is often overlooked: climate change is not a natural equalizer. Instead, it magnifies existing social and economic inequalities. Haiti contributes only a tiny fraction of global carbon emissions, yet it consistently ranks among the world’s most climate-vulnerable nations. Meanwhile, residents of Miami and other high-resource regions have historically produced far greater per-capita emissions and possess significantly more financial and institutional resources to prepare for and recover from climate impacts. Miami is able to invest billions of dollars into flood mitigation projects, seawalls, drainage improvements, emergency response systems, and climate adaptation planning. In contrast, Haiti often depends heavily on delayed international aid and limited recovery resources after disasters. This imbalance highlights how the burden of climate change frequently falls hardest on populations that contributed the least to causing the crisis, reinforcing deeper inequalities in health, safety, infrastructure, and long-term resilience.
+      </p>
+      <p>
+        The adaptation strategies outlined throughout this project, including expanded tree canopy programs, improved water security systems, climate-adapted housing, reforestation efforts, community health worker programs, and early warning systems, are not theoretical solutions. These approaches have already been tested in communities around the world and have demonstrated measurable success in reducing climate-related risks and improving public health outcomes. Many of these investments ultimately pay for themselves through reduced healthcare costs, improved productivity, disaster prevention, and lives saved. Importantly, the cost of implementing adaptation strategies is often far lower than the long-term cost of inaction and repeated disaster recovery. The challenge is not whether effective solutions exist, but whether governments, institutions, and global communities are willing to prioritize and invest in them. Addressing climate-health challenges at the scale required will depend heavily on political commitment, long-term planning, and international cooperation to support both high-resource and vulnerable low-resource communities.
+      </p>
+      <p>
+        The scientific evidence surrounding climate change is well established, and its impacts on human health are already being experienced around the world. From extreme weather events and food insecurity to water contamination, disease spread, and mental health challenges, the consequences are no longer distant predictions but present realities affecting millions of people today. At the same time, many effective adaptation and mitigation strategies already exist and have proven capable of reducing risks, protecting public health, and improving community resilience. The remaining challenge is whether the global community, particularly the wealthiest and highest-emitting nations, will take meaningful action quickly enough to reduce future harm. Addressing climate change will require long-term commitment, investment, cooperation, and a willingness to support vulnerable populations that often contribute the least to global emissions yet experience some of the greatest impacts.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ REFERENCES -->
+<section id="references">
+  <div class="page-wrap">
+    <div class="section-label">Sources &amp; Further Reading</div>
+    <h2 class="section-title">References</h2>
+    <div class="ornamental-rule"><span>✦</span></div>
+
+    <ol class="ref-list">
+      <li class="ref-item">Bayala, J., Sanou, J., Teklehaimanot, Z., Kalinganire, A., &amp; Ouédraogo, S. J. (2014). Parklands for buffering climate risk and sustaining agricultural production in the Sahel of West Africa. <em>Current Opinion in Environmental Sustainability, 6</em>, 28–34.</li>
+      <li class="ref-item">Bratman, G. N., Anderson, C. B., Berman, M. G., Cochran, B., de Vries, S., Flanders, J., … Daily, G. C. (2019). Nature and mental health: An ecosystem service perspective. <em>Science Advances, 5</em>(7), eaax0903.</li>
+      <li class="ref-item">Ebi, K. L., Capon, A., Berry, P., Broderick, C., de Dear, R., Havenith, G., … Woodruff, R. (2021). Hot weather and heat extremes: Health risks. <em>The Lancet, 398</em>(10301), 698–708.</li>
+      <li class="ref-item">Fewtrell, L., Kaufmann, R. B., Kay, D., Enanoria, W., Haller, L., &amp; Colford, J. M. (2005). Water, sanitation, and hygiene interventions to reduce diarrhoea in less developed countries: a systematic review and meta-analysis. <em>The Lancet Infectious Diseases, 5</em>(1), 42–52.</li>
+      <li class="ref-item">Food and Agriculture Organization of the United Nations (FAO). (2023). <em>State of food security and nutrition in the world 2023.</em> FAO.</li>
+      <li class="ref-item">Gartland, L. (2012). <em>Heat islands: Understanding and mitigating heat in urban areas.</em> Routledge.</li>
+      <li class="ref-item">IPCC. (2021). <em>Climate Change 2021: The physical science basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change.</em> Cambridge University Press.</li>
+      <li class="ref-item">IPCC. (2022). <em>Climate Change 2022: Impacts, adaptation and vulnerability. Contribution of Working Group II to the Sixth Assessment Report.</em> Cambridge University Press.</li>
+      <li class="ref-item">Klinenberg, E. (2002). <em>Heat wave: A social autopsy of disaster in Chicago.</em> University of Chicago Press.</li>
+      <li class="ref-item">Loughner, C. P., Allen, D. J., Zhang, D.-L., Pickering, K. E., Dickerson, R. R., &amp; Landry, L. (2012). Roles of urban tree canopy and buildings in urban heat island effects: Parameterization and preliminary results. <em>Journal of Applied Meteorology and Climatology, 51</em>(10), 1775–1793.</li>
+      <li class="ref-item">Lovell, S. T. (2010). Multifunctional urban agriculture for sustainable land use planning in the United States. <em>Sustainability, 2</em>(8), 2499–2522.</li>
+      <li class="ref-item">Madrigano, J., Ito, K., Johnson, S., Kinney, P. L., &amp; Matte, T. (2015). A case-only study of vulnerability to heat wave–related mortality in New York City (2000–2011). <em>Environmental Health Perspectives, 123</em>(7), 672–678.</li>
+      <li class="ref-item">Miami-Dade County. (2021). <em>Miami-Dade County Climate Action Strategy.</em> Office of Resilience, Miami-Dade County.</li>
+      <li class="ref-item">OCHA (United Nations Office for the Coordination of Humanitarian Affairs). (2024). <em>Haiti: Humanitarian situation report.</em> OCHA.</li>
+      <li class="ref-item">Perry, H. B., Zulliger, R., &amp; Rogers, M. M. (2014). Community health workers in low-, middle-, and high-income countries: An overview of their history, recent evolution, and current effectiveness. <em>Annual Review of Public Health, 35</em>, 399–421.</li>
+      <li class="ref-item">Reij, C., Tappan, G., &amp; Smale, M. (2009). <em>Agroenvironmental transformation in the Sahel: Another kind of "Green Revolution."</em> International Food Policy Research Institute Discussion Paper 00914.</li>
+      <li class="ref-item">Smith, K. R., Woodward, A., Campbell-Lendrum, D., Chadee, D. D., Honda, Y., Liu, Q., … Sauerborn, R. (2014). Human health: Impacts, adaptation, and co-benefits. In <em>Climate Change 2014: Impacts, Adaptation, and Vulnerability. Part A.</em> IPCC.</li>
+      <li class="ref-item">Savio, D., Taylor, A., &amp; Sheridan, S. C. (2006). The urban heat island and mortality in heat waves. In <em>Climate vulnerability and the urban poor.</em> Institute for Social and Environmental Research.</li>
+      <li class="ref-item">Stanke, C., Murray, V., Amlôt, R., Nurse, J., &amp; Williams, R. (2012). The effects of flooding on mental health: Outcomes and recommendations from a review of the literature. <em>PLoS Currents Disasters, 4</em>, e4f9760f9dae0f.</li>
+      <li class="ref-item">U.S. Department of Energy (DOE). (2016). <em>Energy savings potential and RD&amp;D opportunities for commercial building HVAC systems.</em> Building Technologies Office.</li>
+      <li class="ref-item">World Health Organization (WHO). (2021). <em>Climate change and health.</em> WHO Fact Sheet. Geneva: WHO.</li>
+      <li class="ref-item">World Health Organization (WHO). (2020). <em>WHO guideline on health policy and system support to optimize community health worker programmes.</em> Geneva: WHO.</li>
+      <li class="ref-item">World Meteorological Organization (WMO). (2022). <em>Early warnings for all: WMO executive action plan.</em> Geneva: WMO.</li>
+      <li class="ref-item">Woodward, A., Smith, K. R., Campbell-Lendrum, D., Chadee, D. D., Honda, Y., Liu, Q., … Haines, A. (2014). Climate change and health: On the latest IPCC report. <em>The Lancet, 383</em>(9924), 1185–1189.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FOOTER -->
+<footer class="site-footer">
+  <span>A PLANET IN FLUX: CLIMATE, HEALTH &amp; HUMANITY · Stanco Antoine · 202</span>
+  <br style="margin:0.4rem 0;">
+  <span style="opacity:0.5;">&nbsp;</span>
+</footer>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollProgress').style.width = pct + '%';
+  });
+
+  // Fade-in observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Actor tabs
+  function showPanel(id, btn) {
+    document.querySelectorAll('.actor-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.actor-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Heat bar visualization — Miami vs Haiti
+  const heatData = [
+    { label: 'Miami 1990', h: 45, delay: 0 },
+    { label: 'Miami 2050 1.5°C', h: 72, delay: 0.08 },
+    { label: 'Miami 2050 3°C', h: 92, delay: 0.16 },
+    { label: 'Haiti 1990', h: 68, delay: 0.24 },
+    { label: 'Haiti 2050 1.5°C', h: 98, delay: 0.32 },
+    { label: 'Haiti 2050 3°C', h: 120, delay: 0.40 },
+  ];
+  const colors = ['#4a90d9','#e07b39','#b5451b','#e07b39','#c27b6b','#8b1a1a'];
+  const container = document.getElementById('heatBars');
+  if (container) {
+    heatData.forEach((d, i) => {
+      const wrapper = document.createElement('div');
+      wrapper.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:0.4rem;';
+      const bar = document.createElement('div');
+      bar.style.cssText = `width:28px;height:${d.h}px;background:${colors[i]};border-radius:3px 3px 0 0;animation-delay:${d.delay}s;flex-shrink:0;`;
+      bar.className = 'temp-bar';
+      const num = document.createElement('div');
+      num.style.cssText = "font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(245,240,232,0.5);text-align:center;line-height:1.3;";
+      num.textContent = d.h + ' days';
+      wrapper.appendChild(bar);
+      wrapper.appendChild(num);
+      container.appendChild(wrapper);
+      if (i === 2) { const s = document.createElement('div'); s.style.width = '20px'; container.appendChild(s); }
+    });
+  }
+</script>
+</body>
+</html>
